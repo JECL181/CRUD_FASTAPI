@@ -1,0 +1,23 @@
+# ============================================================
+# DEPENDENCIAS DEL BACKEND
+# Instalar con:  pip install -r requirements.txt
+# ============================================================
+
+fastapi
+uvicorn[standard]
+
+# NUEVO: SQLAlchemy = ORM. Reemplaza las consultas SQL escritas
+# a mano en strings por modelos Python (app/models.py).
+sqlalchemy>=2.0
+
+# NUEVO: Alembic = control de versiones de la estructura de la BD
+# (migraciones). Trabaja con la metadata de SQLAlchemy.
+alembic>=1.13
+
+# NUEVO: pydantic-settings = leer variables de entorno (.env)
+# como objetos tipados (app/config.py).
+pydantic-settings>=2.0
+
+# Driver de MySQL que ya usaba el proyecto (mysql.connector).
+# SQLAlchemy lo usa con el prefijo:  mysql+mysqlconnector://
+mysql-connector-python>=9.0

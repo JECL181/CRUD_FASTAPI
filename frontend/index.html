@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD FastAPI</title>
+    <!-- NUEVO: Corregida la ruta del CSS (estaba "styles.css" y el
+         archivo real vive en src/style/styles.css) -->
+    <link rel="stylesheet" href="src/style/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>CRUD FastAPI</h1>
+        <p class="subtitle">Gestión de Productos, Países y Códigos de Barras</p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab active" data-section="productos">Productos</button>
+        <button class="tab" data-section="paises">Países</button>
+        <button class="tab" data-section="codigos">Códigos de Barras</button>
+    </nav>
+
+    <main class="container">
+
+        <!-- TOAST -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- ==================== PRODUCTOS ==================== -->
+        <section id="section-productos" class="section active">
+            <div class="card">
+                <h2 id="form-productos-title">Registrar Producto</h2>
+                <form id="form-productos" class="form" onsubmit="return false;">
+                    <input type="hidden" id="prod-id">
+                    <div class="form-group">
+                        <label for="prod-nombre">Nombre</label>
+                        <input type="text" id="prod-nombre" placeholder="Ej: Coca-Cola" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-precio">Precio</label>
+                        <input type="number" id="prod-precio" step="0.01" min="0" placeholder="Ej: 1.50" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" id="btn-guardar-prod">Guardar</button>
+                        <button type="button" class="btn btn-secondary hidden" id="btn-cancelar-prod">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Lista de Productos</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-productos"></tbody>
+                    </table>
+                </div>
+                <p class="empty-msg" id="empty-productos">No hay productos registrados.</p>
+            </div>
+        </section>
+
+        <!-- ==================== PAÍSES ==================== -->
+        <section id="section-paises" class="section">
+            <div class="card">
+                <h2>Registrar País</h2>
+                <form id="form-paises" class="form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="pais-nombre">Nombre del País</label>
+                        <input type="text" id="pais-nombre" placeholder="Ej: México" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" id="btn-guardar-pais">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Lista de Países</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-paises"></tbody>
+                    </table>
+                </div>
+                <p class="empty-msg" id="empty-paises">No hay países registrados.</p>
+            </div>
+        </section>
+
+        <!-- ==================== CÓDIGOS DE BARRAS ==================== -->
+        <section id="section-codigos" class="section">
+            <div class="card">
+                <h2>Registrar Código de Barras</h2>
+                <form id="form-codigos" class="form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="cod-producto">ID Producto</label>
+                        <input type="number" id="cod-producto" min="1" placeholder="Ej: 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cod-pais">ID País</label>
+                        <input type="number" id="cod-pais" min="1" placeholder="Ej: 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cod-codigo">Código</label>
+                        <input type="text" id="cod-codigo" placeholder="Ej: 7501234567890" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" id="btn-guardar-cod">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Lista de Códigos de Barras</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Código</th>
+                                <th>Producto</th>
+                                <th>País</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-codigos"></tbody>
+                    </table>
+                </div>
+                <p class="empty-msg" id="empty-codigos">No hay códigos registrados.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NUEVO: type="module" permite importar/exportar entre archivos JS -->
+    <script type="module" src="src/configuration/app.js"></script>
+</body>
+</html>
